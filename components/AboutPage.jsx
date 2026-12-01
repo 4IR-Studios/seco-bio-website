@@ -1,5 +1,5 @@
-import React from 'react';
-import { Mail, Linkedin } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, Linkedin, ChevronDown } from 'lucide-react';
 import { PageTopBand } from './ui';
 
 const BLUE = '#3B60E4';
@@ -18,8 +18,71 @@ function Eyebrow({ children, color = BLUE }) {
 }
 
 function Person({ name, title, bio, photo, accent, linkedin, category }) {
+  const [open, setOpen] = useState(false);
+  const expandable = Boolean(bio);
+  const bioId = `bio-${name.replace(/[^a-zA-Z]/g, '')}`;
+  const toggle = () => setOpen((v) => !v);
+
+  // Headshots are still missing for part of the team; initials hold the space
+  // rather than a broken image.
+  const initials = name
+    .split(' ')
+    .filter((w) => /^[A-Z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('');
+
+  const frameStyle = { aspectRatio: '1 / 1', backgroundColor: '#E9EDF6' };
+  const frameClass = 'relative rounded-2xl overflow-hidden mb-6 w-full block';
+  const frame = (
+    <>
+      {photo ? (
+        <img src={photo} alt={name} className="w-full h-full object-cover" loading="lazy" />
+      ) : (
+        <span
+          className="flex items-center justify-center w-full h-full font-bold"
+          style={{ color: accent, fontSize: 40, letterSpacing: '0.04em' }}
+          aria-hidden="true"
+        >
+          {initials}
+        </span>
+      )}
+      {category && (
+        <span
+          className="absolute top-3 left-3 text-xs font-bold uppercase"
+          style={{
+            color: 'white',
+            backgroundColor: accent,
+            padding: '4px 10px',
+            borderRadius: '999px',
+            letterSpacing: '0.08em'
+          }}
+        >
+          {category}
+        </span>
+      )}
+    </>
+  );
+
   return (
     <div>
+      {expandable ? (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={open}
+          aria-controls={bioId}
+          aria-label={`${open ? 'Hide' : 'Read'} ${name}'s bio`}
+          className={frameClass}
+          style={{ ...frameStyle, cursor: 'pointer' }}
+        >
+          {frame}
+        </button>
+      ) : (
+        <div className={frameClass} style={frameStyle}>
+          {frame}
+        </div>
+      )}
       <div
         className="relative rounded-2xl overflow-hidden mb-6"
         style={{ aspectRatio: '1 / 1', backgroundColor: '#E9EDF6' }}
@@ -65,10 +128,36 @@ function Person({ name, title, bio, photo, accent, linkedin, category }) {
         )}
       </div>
 
-      <p className="font-semibold mb-4" style={{ color: accent, fontSize: '13px' }}>
+      <p className="font-semibold mb-3" style={{ color: accent, fontSize: '13px' }}>
         {title}
       </p>
-      <p style={{ color: MUTED, fontSize: '15px', lineHeight: 1.7 }}>{bio}</p>
+
+      {expandable && (
+        <>
+          <button
+            type="button"
+            onClick={toggle}
+            aria-expanded={open}
+            aria-controls={bioId}
+            className="inline-flex items-center gap-1.5 font-semibold"
+            style={{ color: accent, fontSize: '13px' }}
+          >
+            {open ? 'Hide bio' : 'Read bio'}
+            <ChevronDown
+              size={14}
+              style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 150ms' }}
+            />
+          </button>
+          <p
+            id={bioId}
+            hidden={!open}
+            className="mt-3"
+            style={{ color: MUTED, fontSize: '15px', lineHeight: 1.7 }}
+          >
+            {bio}
+          </p>
+        </>
+      )}
     </div>
   );
 }
@@ -122,6 +211,69 @@ export default function AboutPage({ onContactClick }) {
               accent={BLUE}
               photo="/images/team/giovanni.jpg"
               bio="Giovanni is a Professor of Mechanical Engineering at MIT and a gastroenterologist at Brigham and Women's Hospital, Harvard Medical School. His earlier work on molecular tests for colon cancer was licensed to Exact Sciences and became Cologuard, the FDA-approved screening test. He holds a B.A. and an M.B., B.Chir. from Trinity College, University of Cambridge, and a Ph.D. from Johns Hopkins University, and completed his residency and fellowship training at Harvard Medical School."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Team — the people executing day to day, between the founders who
+          started it and the advisors who guide it. */}
+      <section className="py-16 md:py-28 px-6" style={{ backgroundColor: 'white' }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-16">
+            <h2
+              className="font-bold"
+              style={{
+                color: SLATE,
+                fontSize: 'clamp(1.8rem, 3.2vw, 2.7rem)',
+                lineHeight: 1.1,
+                letterSpacing: '-0.025em'
+              }}
+            >
+              Team
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-12">
+            <Person
+              name="Mark Charbonneau, PhD"
+              linkedin="https://www.linkedin.com/in/mark-charbonneau/"
+              title="Chief Scientific Officer"
+              category="Team"
+              accent={BLUE}
+              bio="Mark leads the scientific platform through scale-up and tech transfer. He was VP of R&D at Sōlaria Biō, working on clinical-stage synbiotics, and holds nine issued U.S. patents; before that he was at Synlogic. He holds a PhD from Washington University in St. Louis, where he worked in the Gordon Lab, and has published in Science, Cell and Nature."
+            />
+            <Person
+              name="Anne Deconinck, PhD"
+              linkedin="https://www.linkedin.com/in/anne-e-deconinck-5404947/"
+              title="Chief Operating Officer"
+              category="Team"
+              accent={BLUE}
+              bio="Anne runs Seco's lab and corporate operations. She was VP of Corporate Development at Dragonfly Therapeutics from 2019 to 2025, following earlier roles at Skyhawk Therapeutics. Before that she was Executive Director of MIT's Koch Institute, where she ran industry partnerships and the Dana-Farber Bridge Project."
+            />
+            <Person
+              name="Emily Kolaya, MS"
+              linkedin="https://www.linkedin.com/in/emily-kolaya/"
+              title="Scientist"
+              category="Team"
+              accent={BLUE}
+              bio="Emily came to Seco from the original MIT research. She was a Senior Research Associate at Novo Nordisk, working on drug-device and protein formulation, stability and tech transfer. At MIT she worked on ingestible delivery devices and on the work behind a 10,000x gain in microbial formulation stability."
+            />
+            <Person
+              name="Antonio Tempesta"
+              linkedin="https://www.linkedin.com/in/antonio-t-360083200/"
+              title="Drying &amp; Formulation Scientist II"
+              category="Team"
+              accent={BLUE}
+              photo="/images/team/antonio.jpg"
+            />
+            <Person
+              name="Kimberley Biggs, PhD"
+              linkedin="https://www.linkedin.com/in/kimberley-biggs/"
+              title="Technical Advisor"
+              category="Team"
+              accent={BLUE}
+              bio="Kimberley adds technical depth from the original MIT research, where she has been a Postdoctoral Associate since 2023. She holds a PhD from the Institute for Molecular Bioscience at the University of Queensland."
             />
           </div>
         </div>
