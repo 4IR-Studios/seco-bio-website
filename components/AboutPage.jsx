@@ -138,8 +138,24 @@ export default function AboutPage({ onContactClick }) {
     <div>
       <PageTopBand image="/images/stills/lab-blue.jpg" />
 
+      <section className="pt-16 pb-2 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h1
+            className="font-bold"
+            style={{
+              color: SLATE,
+              fontSize: 'clamp(1.8rem, 3.2vw, 2.7rem)',
+              lineHeight: 1.1,
+              letterSpacing: '-0.025em'
+            }}
+          >
+            The people behind the platform
+          </h1>
+        </div>
+      </section>
+
       {/* Founders */}
-      <section className="py-16 md:py-28 px-6">
+      <section className="pt-10 pb-16 md:pt-14 md:pb-28 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-16">
             <h2

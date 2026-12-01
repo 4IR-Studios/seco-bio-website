@@ -9,6 +9,37 @@ import AboutPage from '../components/AboutPage';
 import ContactForm from '../components/ContactForm';
 import Translate from '../components/Translate';
 
+
+// One title and description per page. Sharing a Pipeline link and a Partners
+// link should not preview identically.
+const PAGE_META = {
+  home: {
+    title: 'Seco Bio — Protecting what matters',
+    description:
+      'Seco Bio uses AI and robotics to keep living organisms alive, making probiotics deliver what the label promises.'
+  },
+  'platform-science': {
+    title: 'Platform & Science — Seco Bio',
+    description:
+      'Eight years of NASA- and DARPA-funded research at MIT, published in Nature Materials: a protective coating that keeps living cells alive outside the lab.'
+  },
+  pipeline: {
+    title: 'Pipeline — Seco Bio',
+    description:
+      'Twelve strains across five industry verticals, all running on one formulation platform — from CPG supplements and infant nutrition to pharmaceuticals and agriculture.'
+  },
+  partners: {
+    title: 'For Partners — Seco Bio',
+    description:
+      'Seco customizes dry-form probiotics for higher viability and less overage, then transfers the formulation to the production lines already running your strains.'
+  },
+  team: {
+    title: 'Team — Seco Bio',
+    description:
+      'The founders, team and executive advisory board behind Seco Bio, from the original MIT research through commercial scale-up.'
+  }
+};
+
 export default function Site() {
   const [currentPage, setCurrentPage] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -66,33 +97,35 @@ export default function Site() {
     }
   };
 
+  const meta = PAGE_META[currentPage] || PAGE_META.home;
+
   return (
     <div className="min-h-screen bg-white">
       <Head>
-        <title>Seco Bio — Protecting what matters</title>
+        <title>{meta.title}</title>
         <meta
           name="description"
-          content="Seco Bio uses AI and robotics to keep living organisms alive, making probiotics deliver what the label promises."
+          content={meta.description}
         />
         <link rel="canonical" href="https://seco.bio" />
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Seco Bio" />
         <meta property="og:url" content="https://seco.bio" />
-        <meta property="og:title" content="Seco Bio — Protecting what matters" />
+        <meta property="og:title" content={meta.title} />
         <meta
           property="og:description"
-          content="Seco Bio uses AI and robotics to keep living organisms alive, making probiotics deliver what the label promises."
+          content={meta.description}
         />
         <meta property="og:image" content="https://seco.bio/images/hero-poster.jpg" />
         <meta property="og:image:width" content="1920" />
         <meta property="og:image:height" content="1080" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Seco Bio — Protecting what matters" />
+        <meta name="twitter:title" content={meta.title} />
         <meta
           name="twitter:description"
-          content="Seco Bio uses AI and robotics to keep living organisms alive, making probiotics deliver what the label promises."
+          content={meta.description}
         />
         <meta name="twitter:image" content="https://seco.bio/images/hero-poster.jpg" />
       </Head>
