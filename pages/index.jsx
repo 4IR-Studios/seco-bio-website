@@ -31,7 +31,7 @@ const PAGE_META = {
   partners: {
     title: 'For Partners — Seco Bio',
     description:
-      'Seco customizes dry-form probiotics for higher viability and less overage, then transfers the formulation to the production lines already running your strains.'
+      'Seco customizes dry-form living products for higher viability and less overage — across supplements, infant nutrition, animal feed, pharmaceuticals and agriculture.'
   },
   team: {
     title: 'Team — Seco Bio',

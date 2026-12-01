@@ -22,11 +22,13 @@ export default function PartnersPage({ onContactClick }) {
             className="font-bold mb-6"
             style={{ color: SLATE, fontSize: 'clamp(1.7rem, 3vw, 2.5rem)', lineHeight: 1.12, letterSpacing: '-0.025em', maxWidth: '26ch' }}
           >
-            Seco customizes dry-form probiotics <span style={{ color: GREEN, fontStyle: 'italic' }}>for higher viability and less overage.</span>
+            Seco customizes dry-form living products <span style={{ color: GREEN, fontStyle: 'italic' }}>for higher viability and less overage.</span>
           </h1>
-          <p className="mb-7" style={{ color: MUTED, fontSize: '17px', lineHeight: 1.75, maxWidth: '58ch' }}>
-            We formulate protection and license it to you — your product delivers what the label
-            promises. Built to scale with you, not around you.
+          <p className="mb-7" style={{ color: MUTED, fontSize: '17px', lineHeight: 1.75, maxWidth: '62ch' }}>
+            Supplements, infant nutrition, animal feed, pharmaceuticals, agriculture — one
+            formulation platform behind all five. We formulate protection around your strain and
+            license it back, so your product delivers what the label promises on the line already
+            running it.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <div
