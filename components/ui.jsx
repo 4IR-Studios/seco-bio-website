@@ -184,14 +184,19 @@ export function PageHero({ eyebrow, title, subtitle, image, video, videoOpacity 
  * now lives in the page's normal flow just below, so every page opens the
  * same way instead of each having its own hero style.
  */
-export function PageTopBand({ image }) {
+/**
+ * A short, wide strip, so a tall photo gets cropped hard. `position` moves the
+ * crop: the default centre lands on the middle of the image, which on a photo
+ * of a person is their torso.
+ */
+export function PageTopBand({ image, position = 'center' }) {
   return (
     <section
       style={{
-        minHeight: '180px',
+        minHeight: '240px',
         backgroundImage: `url(${image})`,
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: position,
         position: 'relative'
       }}
     >

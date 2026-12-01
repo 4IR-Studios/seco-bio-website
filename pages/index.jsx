@@ -181,7 +181,7 @@ export default function Site() {
           </button>
         </div>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8">
             {navItems.map((item) => {
               const isActive = currentPage === item.id;
               const activeUnderline = overHero ? 'rgba(255,255,255,0.95)' : '#3B60E4';
@@ -223,13 +223,13 @@ export default function Site() {
             <Translate />
             <button
               onClick={openContact}
-              className="hidden md:inline-flex px-6 py-2.5 text-sm font-semibold text-white rounded-full"
+              className="hidden lg:inline-flex px-6 py-2.5 text-sm font-semibold text-white rounded-full"
               style={{ background: 'linear-gradient(90deg, #3B60E4 0%, #2F4FC9 100%)' }}
             >
               Get in touch
             </button>
             <button
-              className="md:hidden"
+              className="lg:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               style={{ color: overHero ? '#FFFFFF' : '#3D4654' }}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
@@ -242,7 +242,7 @@ export default function Site() {
         </div>
 
         {mobileMenuOpen && (
-          <div id="mobile-menu" className="md:hidden bg-white border-t" style={{ borderColor: '#DCE3F7' }}>
+          <div id="mobile-menu" className="lg:hidden bg-white border-t" style={{ borderColor: '#DCE3F7' }}>
             <div className="px-6 py-4 flex flex-col gap-4">
               {navItems.map((item) => (
                 <button

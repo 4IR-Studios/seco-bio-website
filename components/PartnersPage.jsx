@@ -10,7 +10,7 @@ export default function PartnersPage({ onContactClick }) {
 
   return (
     <div>
-      <PageTopBand image="/images/photo/wellness.jpg" />
+      <PageTopBand image="/images/photo/wellness.jpg" position="center 6%" />
 
       {/* Opening — with the capital track gone the page speaks to one
           audience, so the positioning leads instead of sitting behind a
