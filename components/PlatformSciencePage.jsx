@@ -1,5 +1,5 @@
 import React from 'react';
-import { CountUp, PageTopBand } from './ui';
+import { CountUp, Eyebrow, PageTopBand } from './ui';
 
 const BLUE = '#3B60E4';
 const GREEN = '#1E8E5A';
@@ -26,6 +26,78 @@ export default function PlatformSciencePage({ onNavigate }) {
   return (
     <div>
       <PageTopBand image="/images/lab-blue.jpg" />
+
+      {/* Opening headline — leads the page with the science's provenance.
+          Moved here from About, which no longer carries the origin story. */}
+      <section className="pt-16 pb-4 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <h1 style={{ fontSize: 'clamp(1.7rem, 5vw, 2.25rem)', fontWeight: 700, color: SLATE, lineHeight: 1.25 }}>
+            Eight years of science. <span style={{ color: BLUE, fontStyle: 'italic' }}>Built to keep bacteria alive where nothing else could.</span>
+          </h1>
+        </div>
+      </section>
+
+      {/* Origin */}
+      <section className="pt-8 pb-12 md:pt-12 md:pb-24 px-6" style={{ backgroundColor: 'white' }}>
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+          <div
+            className="rounded-2xl overflow-hidden"
+            style={{ aspectRatio: '4 / 3', background: 'linear-gradient(135deg, #171B33 0%, #2E4259 100%)' }}
+          >
+            <img
+              src="/images/space-1.jpg"
+              alt="Research funded for long-duration space and defense missions"
+              className="w-full h-full object-cover" loading="lazy"
+            />
+          </div>
+          <div>
+            <Eyebrow>Where this came from</Eyebrow>
+            <p className="mb-6" style={{ color: MUTED, fontSize: '17px', lineHeight: 1.75 }}>
+              From 2017 to 2024, NASA and DARPA funded research at MIT aimed at keeping bacteria
+              alive for soldiers in the field and astronauts on long missions. The findings were
+              published in <em>Nature Materials</em> in 2024.
+            </p>
+            <p className="mb-8" style={{ color: MUTED, fontSize: '17px', lineHeight: 1.75 }}>
+              Seco Bio exists to bring it to the industries that need it now.
+            </p>
+
+            <div style={{ paddingTop: '1.5rem', borderTop: '1px solid #E4E8F2' }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: MUTED, marginBottom: '0.85rem' }}>
+                Backed &amp; Published By
+              </div>
+              <div className="grid grid-cols-2 justify-items-center md:flex md:flex-wrap md:justify-items-none md:justify-start md:items-center gap-2.5">
+                {['NASA', 'DARPA', 'MIT', 'Nature Materials'].map((name) => (
+                  <div
+                    key={name}
+                    className="w-full text-center md:w-auto md:text-left"
+                    style={{
+                      backgroundColor: '#EEF2FE',
+                      borderRadius: '999px',
+                      padding: '8px 18px',
+                      fontSize: '14px',
+                      fontWeight: 700,
+                      color: BLUE
+                    }}
+                  >
+                    {name}
+                  </div>
+                ))}
+              </div>
+              <p style={{ fontSize: '13px', color: MUTED, marginTop: '1rem', lineHeight: 1.6 }}>
+                Read the peer-reviewed study in{' '}
+                <a
+                  href="https://doi.org/10.1038/s41563-024-01937-6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: BLUE, textDecoration: 'underline' }}
+                >
+                  <em>Nature Materials</em> →
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* 1. THE TECHNOLOGY — moved to the top of the page per Joe's request;
           content unchanged, just reordered ahead of the platform stats. */}
