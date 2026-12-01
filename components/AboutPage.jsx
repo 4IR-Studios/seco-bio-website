@@ -83,27 +83,6 @@ function Person({ name, title, bio, degrees, photo, accent, linkedin, category }
           {frame}
         </div>
       )}
-      <div
-        className="relative rounded-2xl overflow-hidden mb-6"
-        style={{ aspectRatio: '1 / 1', backgroundColor: '#E9EDF6' }}
-      >
-        <img src={photo} alt={name} className="w-full h-full object-cover" loading="lazy" />
-        {category && (
-          <span
-            className="absolute top-3 left-3 text-xs font-bold uppercase"
-            style={{
-              color: 'white',
-              backgroundColor: accent,
-              padding: '4px 10px',
-              borderRadius: '999px',
-              letterSpacing: '0.08em'
-            }}
-          >
-            {category}
-          </span>
-        )}
-      </div>
-
       <div className="flex items-center gap-2.5 mb-1">
         <h3 className="font-bold" style={{ color: SLATE, fontSize: '19px' }}>
           {name}

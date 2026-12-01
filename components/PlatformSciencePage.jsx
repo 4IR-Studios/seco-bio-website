@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { CountUp, Eyebrow, PageTopBand } from './ui';
 
 const BLUE = '#3B60E4';
@@ -303,28 +304,24 @@ export default function PlatformSciencePage({ onNavigate }) {
         </div>
       </section>
 
-      {/* WHERE DO YOU FIT IN */}
+      {/* PARTNERING — one audience now, so one panel instead of a chooser
+          whose second option had a single line in it. */}
       <section style={{ backgroundColor: 'white', padding: '4rem 1.5rem 5rem' }}>
-        <div className="max-w-4xl mx-auto text-center" style={{ marginBottom: '2.5rem' }}>
-          <h2 style={{ fontSize: 'clamp(1.7rem, 5vw, 2.25rem)', fontWeight: 700, color: SLATE, lineHeight: 1.2 }}>Where do you fit in?</h2>
-        </div>
-        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
-          <div
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 style={{ fontSize: 'clamp(1.7rem, 5vw, 2.25rem)', fontWeight: 700, color: SLATE, lineHeight: 1.2, marginBottom: '1.1rem' }}>
+            Explore partnering with us
+          </h2>
+          <p style={{ fontSize: '17px', color: MUTED, lineHeight: 1.75, marginBottom: '2.25rem' }}>
+            Brands, manufacturers and ingredient partners bring us a strain to protect. We
+            formulate around it and license it back, ready for the line already running it.
+          </p>
+          <button
             onClick={() => onNavigate && onNavigate('partners')}
-            className="transition-colors"
-            style={{ cursor: 'pointer', border: '2px solid rgba(59,96,228,0.2)', borderTop: `3px solid ${BLUE}`, borderRadius: '12px', padding: '2rem' }}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white text-sm font-semibold"
+            style={{ backgroundColor: BLUE, border: 'none', cursor: 'pointer' }}
           >
-            <h3 style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: BLUE, marginBottom: '0.75rem' }}>Business Partners</h3>
-            <p style={{ fontSize: '16px', color: MUTED, lineHeight: 1.7 }}>Brands, manufacturers, and ingredient partners bringing us a strain to protect — licensed back to you once it's solved.</p>
-          </div>
-          <div
-            onClick={() => onNavigate && onNavigate('partners')}
-            className="transition-colors"
-            style={{ cursor: 'pointer', border: '2px solid rgba(30,142,90,0.2)', borderTop: `3px solid ${GREEN}`, borderRadius: '12px', padding: '2rem' }}
-          >
-            <h3 style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: GREEN, marginBottom: '0.75rem' }}>Capital Partners</h3>
-            <p style={{ fontSize: '16px', color: MUTED, lineHeight: 1.7 }}>Scale the platform with us.</p>
-          </div>
+            See how a program works <ArrowRight size={16} />
+          </button>
         </div>
       </section>
     </div>

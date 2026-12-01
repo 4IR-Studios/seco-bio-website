@@ -30,6 +30,33 @@ const OPPORTUNITY = [
 ];
 
 // Three segments, filled up to the stage the strain has reached.
+const SEG_W = 84;
+
+// The stage names sit above the bars so the track reads as the process,
+// not as three anonymous blocks.
+function StageLegend() {
+  return (
+    <div className="flex gap-1.5">
+      {STAGES.map((label) => (
+        <span
+          key={label}
+          style={{
+            width: SEG_W,
+            fontSize: 9.5,
+            fontWeight: 700,
+            lineHeight: 1.3,
+            letterSpacing: '0.07em',
+            textTransform: 'uppercase',
+            color: MUTED
+          }}
+        >
+          {label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function StageTrack({ stage, tone }) {
   return (
     <div className="flex gap-1.5" aria-label={`Reached ${STAGES[stage - 1]}`}>
@@ -39,7 +66,7 @@ function StageTrack({ stage, tone }) {
           title={label}
           style={{
             height: 7,
-            width: 42,
+            width: SEG_W,
             borderRadius: 999,
             backgroundColor: i < stage ? tone : TRACK_EMPTY,
             opacity: i < stage - 1 ? 0.4 : 1
@@ -96,11 +123,10 @@ export default function PipelinePage({ onContactClick }) {
               className="font-bold"
               style={{ color: SLATE, fontSize: 'clamp(1.8rem, 3.2vw, 2.7rem)', lineHeight: 1.1, letterSpacing: '-0.025em' }}
             >
-              Probiotics today. Broader living products tomorrow.
+              Five markets today. Broader living products tomorrow.
             </h1>
             <p className="mt-5" style={{ color: MUTED, fontSize: '16px', lineHeight: 1.7 }}>
-              Our core focus is human, early life and animal probiotics, together with
-              pharmaceuticals and agriculture.
+              Human, early life and animal probiotics, pharmaceuticals and agriculture.
             </p>
           </div>
 
@@ -179,10 +205,10 @@ export default function PipelinePage({ onContactClick }) {
                   {['Strain', 'Market', 'Stage', 'Commercial category'].map((h) => (
                     <th
                       key={h}
-                      className="text-left"
+                      className="text-left align-bottom"
                       style={{ padding: '14px 16px', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: MUTED, borderBottom: `1px solid ${BORDER}` }}
                     >
-                      {h}
+                      {h === 'Stage' ? <StageLegend /> : h}
                     </th>
                   ))}
                 </tr>
@@ -217,7 +243,10 @@ export default function PipelinePage({ onContactClick }) {
                   <div key={row.strain} className="p-4" style={{ borderBottom: `1px solid ${BORDER}` }}>
                     <div style={{ fontSize: 15, fontWeight: 700, color: SLATE }}>{row.strain}</div>
                     <div className="mb-3" style={{ fontSize: 13, color: MUTED }}>{row.market}</div>
-                    <StageTrack stage={row.stage} tone={tone} />
+                    <div className="overflow-x-auto">
+                      <StageLegend />
+                      <div className="mt-1.5"><StageTrack stage={row.stage} tone={tone} /></div>
+                    </div>
                     <div className="mt-3"><CategoryCell row={row} /></div>
                   </div>
                 ))}
@@ -226,7 +255,6 @@ export default function PipelinePage({ onContactClick }) {
           </div>
 
           <p className="mt-5" style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>
-            Stages read left to right: scope feasibility, lab PoC, commercial tech transfer.
             Partner names are withheld where an agreement is in place.
           </p>
 

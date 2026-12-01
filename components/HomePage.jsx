@@ -146,7 +146,7 @@ export default function HomePage({ onContactClick, onNavigate }) {
             className="inline-flex items-center gap-2 text-sm font-semibold"
             style={{ color: BLUE, background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
           >
-            Read our full story <ArrowRight size={14} />
+            Learn more <ArrowRight size={14} />
           </button>
         </div>
       </section>
@@ -156,17 +156,14 @@ export default function HomePage({ onContactClick, onNavigate }) {
         <div className="max-w-4xl mx-auto">
           <h2 style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: GREEN_DEEP, marginBottom: '1rem' }}>For Partners</h2>
           <p style={{ fontSize: '17px', color: MUTED, lineHeight: 1.78, marginBottom: '2rem', maxWidth: '58ch' }}>
-            Whether you make a living product or you're looking at where this industry goes next, it begins with a conversation.
+            If you make a living product, it begins with a conversation.
           </p>
-          <div className="grid md:grid-cols-2 gap-5" style={{ marginBottom: '2rem' }}>
-            <div className="rounded-2xl p-6" style={{ backgroundColor: 'white', borderTop: `4px solid ${BLUE}` }}>
-              <h3 className="font-bold mb-2" style={{ color: SLATE, fontSize: '16px' }}>Business Partners</h3>
-              <p style={{ color: MUTED, fontSize: '14px', lineHeight: 1.6 }}>Brands, manufacturers, and ingredient partners bringing us a strain to protect — licensed back to you once it's solved.</p>
-            </div>
-            <div className="rounded-2xl p-6" style={{ backgroundColor: '#E1F4EE', borderTop: `4px solid ${GREEN}` }}>
-              <h3 className="font-bold mb-2" style={{ color: SLATE, fontSize: '16px' }}>Capital Partners</h3>
-              <p style={{ color: MUTED, fontSize: '14px', lineHeight: 1.6 }}>Scale the platform with us.</p>
-            </div>
+          <div className="rounded-2xl p-7" style={{ backgroundColor: 'white', borderTop: `4px solid ${GREEN}`, marginBottom: '2rem' }}>
+            <h3 className="font-bold mb-2" style={{ color: SLATE, fontSize: '16px' }}>Business Partners</h3>
+            <p style={{ color: MUTED, fontSize: '15px', lineHeight: 1.7, maxWidth: '62ch' }}>
+              Brands, manufacturers and ingredient partners bring us a strain to protect. We
+              formulate around it and license it back, ready for the line already running it.
+            </p>
           </div>
           <button
             onClick={() => onNavigate && onNavigate('partners')}
