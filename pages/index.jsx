@@ -63,22 +63,35 @@ export default function Site() {
     { name: 'Team', id: 'team' }
   ];
 
+  // globals.css sets scroll-behavior: smooth, which would animate this and
+  // leave you part way down a page being swapped underneath you. Turning the
+  // behavior off around the call beats passing behavior: 'instant', which
+  // throws on iOS Safari before 15.4 rather than falling back.
+  const jumpToTop = () => {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previous;
+  };
+
   const handleNavClick = (pageId) => {
+    // Tapping the tab you are already on still takes you back to the top; the
+    // effect below cannot, because currentPage has not changed.
+    if (pageId === currentPage) jumpToTop();
     setCurrentPage(pageId);
     setMobileMenuOpen(false);
   };
 
-  // Reset after the new page renders, not during the click. globals.css sets
-  // scroll-behavior: smooth, which animates a scrollTo and can leave you part
-  // way down a page that has just been swapped underneath you — so force an
-  // instant jump. Skipped on first render so a deep link keeps its anchor.
+  // Reset after the new page renders, not during the click. Skipped on first
+  // render so a deep link keeps its anchor.
   const firstRender = React.useRef(true);
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;
     }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    jumpToTop();
   }, [currentPage]);
 
   const openContact = (type, message) => {
@@ -219,7 +232,9 @@ export default function Site() {
               className="md:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               style={{ color: overHero ? '#FFFFFF' : '#3D4654' }}
-              aria-label="Menu"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -227,7 +242,7 @@ export default function Site() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-t" style={{ borderColor: '#DCE3F7' }}>
+          <div id="mobile-menu" className="md:hidden bg-white border-t" style={{ borderColor: '#DCE3F7' }}>
             <div className="px-6 py-4 flex flex-col gap-4">
               {navItems.map((item) => (
                 <button

@@ -242,14 +242,16 @@ export default function PipelinePage({ onContactClick }) {
             {groups.map(({ label, rows, tone }) => (
               <div key={label} className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <GroupBand label={label} count={rows.length} tone={tone} />
+                {/* Legend once per group, as in the desktop column header —
+                    repeating it on all twelve cards buried the strains. */}
+                <div className="px-4 pt-4 pb-1 overflow-x-auto">
+                  <StageLegend />
+                </div>
                 {rows.map((row) => (
-                  <div key={row.strain} className="p-4" style={{ borderBottom: `1px solid ${BORDER}` }}>
+                  <div key={row.strain} className="px-4 py-4" style={{ borderBottom: `1px solid ${BORDER}` }}>
                     <div style={{ fontSize: 15, fontWeight: 700, color: SLATE }}>{row.strain}</div>
                     <div className="mb-3" style={{ fontSize: 13, color: MUTED }}>{row.market}</div>
-                    <div className="overflow-x-auto">
-                      <StageLegend />
-                      <div className="mt-1.5"><StageTrack stage={row.stage} tone={tone} /></div>
-                    </div>
+                    <div className="overflow-x-auto"><StageTrack stage={row.stage} tone={tone} /></div>
                     <div className="mt-3"><CategoryCell row={row} /></div>
                   </div>
                 ))}
