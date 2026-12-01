@@ -162,7 +162,8 @@ export default function HomePage({ onContactClick, onNavigate }) {
             <h3 className="font-bold mb-2" style={{ color: SLATE, fontSize: '16px' }}>Business Partners</h3>
             <p style={{ color: MUTED, fontSize: '15px', lineHeight: 1.7, maxWidth: '62ch' }}>
               Brands, manufacturers and ingredient partners bring us a strain to protect. We
-              formulate around it and license it back, ready for the line already running it.
+              develop a customized microbial formulation around it and transfer it to commercial
+              manufacturing.
             </p>
           </div>
           <button

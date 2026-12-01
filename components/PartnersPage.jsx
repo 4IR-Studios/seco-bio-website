@@ -26,9 +26,8 @@ export default function PartnersPage({ onContactClick }) {
           </h1>
           <p className="mb-7" style={{ color: MUTED, fontSize: '17px', lineHeight: 1.75, maxWidth: '62ch' }}>
             Supplements, infant nutrition, animal feed, pharmaceuticals, agriculture — one
-            formulation platform behind all five. We formulate protection around your strain and
-            license it back, so your product delivers what the label promises on the line already
-            running it.
+            formulation platform behind all five. We develop a customized microbial formulation
+            around your strain, license it to you, and transfer it to commercial manufacturing.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <div
@@ -67,11 +66,11 @@ export default function PartnersPage({ onContactClick }) {
               {[
                 {
                   label: 'Products already in production',
-                  body: 'Seco customizes formulations around the strains already in the products, on the production lines already running them.'
+                  body: 'Seco develops a customized microbial formulation around the strain already in the product, and transfers it to the production line already running it.'
                 },
                 {
                   label: 'Strains not yet in market',
-                  body: 'Seco customizes novel formulations so new probiotics stay protected from the production line through global distribution.'
+                  body: 'Seco develops a customized microbial formulation for a strain with no line yet, and transfers it into commercial manufacturing.'
                 }
               ].map(({ label, body }) => (
                 <div key={label} className="rounded-xl p-6" style={{ backgroundColor: '#F7F8FA', border: '1px solid #E4E8F2' }}>
