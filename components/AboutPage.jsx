@@ -9,14 +9,6 @@ const SLATE = '#3D4654';
 const MUTED = '#6B7280';
 const INK = '#2E4259';
 
-function Eyebrow({ children, color = BLUE }) {
-  return (
-    <p className="text-xs font-bold uppercase mb-4" style={{ color, letterSpacing: '0.22em' }}>
-      {children}
-    </p>
-  );
-}
-
 function Person({ name, title, bio, degrees, photo, accent, linkedin, category }) {
   const [open, setOpen] = useState(false);
   const expandable = Boolean(bio);
