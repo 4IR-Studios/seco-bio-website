@@ -35,8 +35,20 @@ export default function Site() {
   const handleNavClick = (pageId) => {
     setCurrentPage(pageId);
     setMobileMenuOpen(false);
-    window.scrollTo(0, 0);
   };
+
+  // Reset after the new page renders, not during the click. globals.css sets
+  // scroll-behavior: smooth, which animates a scrollTo and can leave you part
+  // way down a page that has just been swapped underneath you — so force an
+  // instant jump. Skipped on first render so a deep link keeps its anchor.
+  const firstRender = React.useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [currentPage]);
 
   const openContact = (type, message) => {
     // Guard against onClick={openContact} passing the DOM click event as `type`.
@@ -46,7 +58,7 @@ export default function Site() {
 
   const renderPage = () => {
     switch (currentPage) {
-      case 'platform-science': return <PlatformSciencePage onNavigate={handleNavClick} />;
+      case 'platform-science': return <PlatformSciencePage onContactClick={openContact} />;
       case 'pipeline':   return <PipelinePage onContactClick={openContact} />;
       case 'partners':   return <PartnersPage onContactClick={openContact} />;
       case 'team':       return <AboutPage onContactClick={openContact} />;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { CountUp, Eyebrow, PageTopBand } from './ui';
 
 const BLUE = '#3B60E4';
@@ -23,7 +23,7 @@ const GRAY_BG_LIGHT = '#F3F4F6';
 const PINK = '#D1226B';
 const PINK_BG = '#FDECF2';
 
-export default function PlatformSciencePage({ onNavigate }) {
+export default function PlatformSciencePage({ onContactClick }) {
   return (
     <div>
       <PageTopBand image="/images/lab-blue.jpg" />
@@ -304,25 +304,34 @@ export default function PlatformSciencePage({ onNavigate }) {
         </div>
       </section>
 
-      {/* PARTNERING — one audience now, so one panel instead of a chooser
-          whose second option had a single line in it. */}
-      <section style={{ backgroundColor: 'white', padding: '4rem 1.5rem 5rem' }}>
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 style={{ fontSize: 'clamp(1.7rem, 5vw, 2.25rem)', fontWeight: 700, color: SLATE, lineHeight: 1.2, marginBottom: '1.1rem' }}>
-            Explore partnering with us
-          </h2>
-          <p style={{ fontSize: '17px', color: MUTED, lineHeight: 1.75, marginBottom: '2.25rem' }}>
-            Brands, manufacturers and ingredient partners bring us a strain to protect. We
-            formulate around it and license it back, ready for the line already running it.
-          </p>
-          <button
-            onClick={() => onNavigate && onNavigate('partners')}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white text-sm font-semibold"
-            style={{ backgroundColor: BLUE, border: 'none', cursor: 'pointer' }}
-          >
-            See how a program works <ArrowRight size={16} />
-          </button>
-        </div>
+      {/* Closing — the same band as Partners and Pipeline, so every page ends
+          in the same place. */}
+      <section className="py-28 px-6 text-center" style={{ backgroundColor: INK }}>
+        <span
+          aria-hidden="true"
+          style={{
+            display: 'block',
+            width: 46,
+            height: 3,
+            borderRadius: 2,
+            backgroundColor: GREEN,
+            margin: '0 auto 34px'
+          }}
+        />
+        <h2
+          className="text-white font-bold mb-10"
+          style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.8rem)', letterSpacing: '-0.03em' }}
+        >
+          Let's start the conversation.
+        </h2>
+        <button
+          onClick={() => onContactClick('Partnership', 'Interested in the platform and the science.')}
+          className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-sm font-semibold"
+          style={{ color: INK }}
+        >
+          <Mail size={17} />
+          Get in touch
+        </button>
       </section>
     </div>
   );

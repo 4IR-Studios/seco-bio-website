@@ -123,10 +123,13 @@ export default function PipelinePage({ onContactClick }) {
               className="font-bold"
               style={{ color: SLATE, fontSize: 'clamp(1.8rem, 3.2vw, 2.7rem)', lineHeight: 1.1, letterSpacing: '-0.025em' }}
             >
-              Five markets today. Broader living products tomorrow.
+              Five industry verticals. <span style={{ color: BLUE, fontStyle: 'italic' }}>One core technology.</span>
             </h1>
-            <p className="mt-5" style={{ color: MUTED, fontSize: '16px', lineHeight: 1.7 }}>
-              Human, early life and animal probiotics, pharmaceuticals and agriculture.
+            <p className="mt-5" style={{ color: MUTED, fontSize: '17px', lineHeight: 1.75, maxWidth: '62ch' }}>
+              The same formulation science that keeps cells alive in a supplement keeps them alive
+              in infant nutrition, animal feed, a pharmaceutical and a seed coating. Each new
+              market is a formulation, not a new science program — which is what makes this a
+              platform rather than a product.
             </p>
           </div>
 
