@@ -9,7 +9,7 @@ const TRACK_EMPTY = '#E7EAF0';
 // The three gates a strain passes through before a partner can take it to market.
 const STAGES = ['Scope feasibility', 'Lab PoC', 'Commercial tech transfer'];
 
-// Strains already through the lab and ready for a partner to pick up.
+// Through scope and lab PoC — a partner can take these to tech transfer now.
 const READY = [
   { strain: 'L. plantarum Lp-115', market: 'Human + animal probiotics', stage: 3, category: 'CPG supplements' },
   { strain: 'L. rhamnosus GG', market: 'Human probiotics', stage: 3, category: 'Under agreement', signed: true },
@@ -20,7 +20,7 @@ const READY = [
   { strain: 'Ensifer meliloti', market: 'Agriculture', stage: 3, category: 'Ag seed treatment, pre-coated' }
 ];
 
-// Strains in or approaching the lab, named by the category a partner would sell into.
+// Still in development, named by the category a partner would sell into.
 const OPPORTUNITY = [
   { strain: 'Akkermansia muciniphila', market: 'Human probiotics', stage: 2, category: 'Metabolic health supplements' },
   { strain: 'L. acidophilus La-14', market: 'Human probiotics', stage: 1, category: 'CPG digestive blends' },
@@ -78,8 +78,8 @@ function GroupBand({ label, count, tone }) {
 
 export default function PipelinePage() {
   const groups = [
-    { label: 'Commercial tech transfer', rows: READY, tone: GREEN },
-    { label: 'Commercial opportunity', rows: OPPORTUNITY, tone: BLUE }
+    { label: 'Ready for tech transfer', rows: READY, tone: GREEN },
+    { label: 'In development', rows: OPPORTUNITY, tone: BLUE }
   ];
 
   return (
@@ -240,10 +240,9 @@ export default function PipelinePage() {
             </h3>
             <p style={{ color: MUTED, fontSize: 16, lineHeight: 1.75 }}>
               The pipeline above is where our own work sits today, not the limit of what the
-              platform handles. We can develop a formulation around any strain a partner brings —
-              and that includes <strong style={{ color: SLATE }}>anaerobic strains</strong>, the
-              ones that die fastest outside the lab and where keeping cells alive is hardest.
-              They are exactly where our coating earns its keep.
+              platform handles. We can develop a formulation around any strain a partner brings,
+              and <strong style={{ color: SLATE }}>anaerobic strains are our specialty</strong>.
+              Tell us the strain and the format you need it in, and we will scope it.
             </p>
           </div>
         </div>
