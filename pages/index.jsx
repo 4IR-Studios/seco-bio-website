@@ -3,6 +3,7 @@ import Head from 'next/head';
 import { Menu, X, Mail } from 'lucide-react';
 import HomePage from '../components/HomePage';
 import PlatformSciencePage from '../components/PlatformSciencePage';
+import PipelinePage from '../components/PipelinePage';
 import PartnersPage from '../components/PartnersPage';
 import AboutPage from '../components/AboutPage';
 import ContactForm from '../components/ContactForm';
@@ -26,6 +27,7 @@ export default function Site() {
 
   const navItems = [
     { name: 'Platform & Science', id: 'platform-science' },
+    { name: 'Pipeline', id: 'pipeline' },
     { name: 'For Partners', id: 'partners' },
     { name: 'About', id: 'about' }
   ];
@@ -45,6 +47,7 @@ export default function Site() {
   const renderPage = () => {
     switch (currentPage) {
       case 'platform-science': return <PlatformSciencePage onNavigate={handleNavClick} />;
+      case 'pipeline':   return <PipelinePage />;
       case 'partners':   return <PartnersPage onContactClick={openContact} />;
       case 'about':      return <AboutPage onContactClick={openContact} />;
       default:           return <HomePage onContactClick={openContact} onNavigate={handleNavClick} />;
