@@ -1,6 +1,6 @@
 import React from 'react';
-import { Check } from 'lucide-react';
-import { Eyebrow, PageTopBand, BLUE, GREEN, SLATE, MUTED } from './ui';
+import { Check, Mail } from 'lucide-react';
+import { Eyebrow, PageTopBand, BLUE, GREEN, SLATE, MUTED, INK } from './ui';
 
 const BORDER = '#E4E8F2';
 const BG = '#F7F8FA';
@@ -76,7 +76,7 @@ function GroupBand({ label, count, tone }) {
   );
 }
 
-export default function PipelinePage() {
+export default function PipelinePage({ onContactClick }) {
   const groups = [
     { label: 'Ready for tech transfer', rows: READY, tone: GREEN },
     { label: 'In development', rows: OPPORTUNITY, tone: BLUE }
@@ -246,6 +246,36 @@ export default function PipelinePage() {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* Closing — same band as the Partners page, so the two routes into a
+          conversation look and behave alike. */}
+      <section className="py-28 px-6 text-center" style={{ backgroundColor: INK }}>
+        <span
+          aria-hidden="true"
+          style={{
+            display: 'block',
+            width: 46,
+            height: 3,
+            borderRadius: 2,
+            backgroundColor: GREEN,
+            margin: '0 auto 34px'
+          }}
+        />
+        <h2
+          className="text-white font-bold mb-10"
+          style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.8rem)', letterSpacing: '-0.03em' }}
+        >
+          Let's start the conversation.
+        </h2>
+        <button
+          onClick={() => onContactClick('Partnership', 'Interested in a strain in the pipeline.')}
+          className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-sm font-semibold"
+          style={{ color: INK }}
+        >
+          <Mail size={17} />
+          Get in touch
+        </button>
       </section>
     </div>
   );

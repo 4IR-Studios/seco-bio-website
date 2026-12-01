@@ -29,7 +29,7 @@ export default function Site() {
     { name: 'Platform & Science', id: 'platform-science' },
     { name: 'Pipeline', id: 'pipeline' },
     { name: 'For Partners', id: 'partners' },
-    { name: 'About', id: 'about' }
+    { name: 'Team', id: 'team' }
   ];
 
   const handleNavClick = (pageId) => {
@@ -47,9 +47,9 @@ export default function Site() {
   const renderPage = () => {
     switch (currentPage) {
       case 'platform-science': return <PlatformSciencePage onNavigate={handleNavClick} />;
-      case 'pipeline':   return <PipelinePage />;
+      case 'pipeline':   return <PipelinePage onContactClick={openContact} />;
       case 'partners':   return <PartnersPage onContactClick={openContact} />;
-      case 'about':      return <AboutPage onContactClick={openContact} />;
+      case 'team':       return <AboutPage onContactClick={openContact} />;
       default:           return <HomePage onContactClick={openContact} onNavigate={handleNavClick} />;
     }
   };

@@ -17,7 +17,7 @@ function Eyebrow({ children, color = BLUE }) {
   );
 }
 
-function Person({ name, title, bio, photo, accent, linkedin, category }) {
+function Person({ name, title, bio, degrees, photo, accent, linkedin, category }) {
   const [open, setOpen] = useState(false);
   const expandable = Boolean(bio);
   const bioId = `bio-${name.replace(/[^a-zA-Z]/g, '')}`;
@@ -148,14 +148,14 @@ function Person({ name, title, bio, photo, accent, linkedin, category }) {
               style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 150ms' }}
             />
           </button>
-          <p
-            id={bioId}
-            hidden={!open}
-            className="mt-3"
-            style={{ color: MUTED, fontSize: '15px', lineHeight: 1.7 }}
-          >
-            {bio}
-          </p>
+          <div id={bioId} hidden={!open} className="mt-3">
+            <p style={{ color: MUTED, fontSize: '15px', lineHeight: 1.7 }}>{bio}</p>
+            {degrees && (
+              <p className="mt-3" style={{ color: SLATE, fontSize: '14px', lineHeight: 1.6 }}>
+                {degrees}
+              </p>
+            )}
+          </div>
         </>
       )}
     </div>
@@ -237,14 +237,17 @@ export default function AboutPage({ onContactClick }) {
           <div className="grid md:grid-cols-3 gap-12">
             <Person
               name="Mark Charbonneau, PhD"
+              photo="/images/team/mark.jpg"
               linkedin="https://www.linkedin.com/in/mark-charbonneau/"
               title="Chief Scientific Officer"
               category="Team"
               accent={BLUE}
+              degrees="PhD, Washington University in St. Louis."
               bio="Mark leads the scientific platform through scale-up and tech transfer. He was VP of R&D at Sōlaria Biō, working on clinical-stage synbiotics, and holds nine issued U.S. patents; before that he was at Synlogic. He holds a PhD from Washington University in St. Louis, where he worked in the Gordon Lab, and has published in Science, Cell and Nature."
             />
             <Person
               name="Anne Deconinck, PhD"
+              photo="/images/team/anne.jpg"
               linkedin="https://www.linkedin.com/in/anne-e-deconinck-5404947/"
               title="Chief Operating Officer"
               category="Team"
@@ -253,6 +256,7 @@ export default function AboutPage({ onContactClick }) {
             />
             <Person
               name="Emily Kolaya, MS"
+              photo="/images/team/emily.jpg"
               linkedin="https://www.linkedin.com/in/emily-kolaya/"
               title="Scientist"
               category="Team"
@@ -269,10 +273,12 @@ export default function AboutPage({ onContactClick }) {
             />
             <Person
               name="Kimberley Biggs, PhD"
+              photo="/images/team/kimberley.jpg"
               linkedin="https://www.linkedin.com/in/kimberley-biggs/"
               title="Technical Advisor"
               category="Team"
               accent={BLUE}
+              degrees="PhD, Institute for Molecular Bioscience, University of Queensland."
               bio="Kimberley adds technical depth from the original MIT research, where she has been a Postdoctoral Associate since 2023. She holds a PhD from the Institute for Molecular Bioscience at the University of Queensland."
             />
           </div>

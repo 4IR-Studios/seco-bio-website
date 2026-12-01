@@ -142,7 +142,7 @@ export default function HomePage({ onContactClick, onNavigate }) {
             From 2017 to 2024, NASA and DARPA funded research at MIT aimed at keeping bacteria alive for soldiers in the field and astronauts on long missions. The findings were published in <em>Nature Materials</em> in 2024. Seco Bio exists to bring it to the industries that need it now.
           </p>
           <button
-            onClick={() => onNavigate && onNavigate('about')}
+            onClick={() => onNavigate && onNavigate('platform-science')}
             className="inline-flex items-center gap-2 text-sm font-semibold"
             style={{ color: BLUE, background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
           >
