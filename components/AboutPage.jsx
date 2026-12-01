@@ -252,6 +252,7 @@ export default function AboutPage({ onContactClick }) {
               title="Chief Operating Officer"
               category="Team"
               accent={BLUE}
+              degrees="PhD in Biological Sciences, University of Oxford. BSc in Biochemistry, King's College London. Postdoctoral research at Harvard Medical School."
               bio="Anne runs Seco's lab and corporate operations. She was VP of Corporate Development at Dragonfly Therapeutics from 2019 to 2025, following earlier roles at Skyhawk Therapeutics. Before that she was Executive Director of MIT's Koch Institute, where she ran industry partnerships and the Dana-Farber Bridge Project."
             />
             <Person
@@ -261,6 +262,7 @@ export default function AboutPage({ onContactClick }) {
               title="Scientist"
               category="Team"
               accent={BLUE}
+              degrees="MS in Biomedical Engineering, Rutgers University. BS in Biomedical Engineering, Worcester Polytechnic Institute."
               bio="Emily came to Seco from the original MIT research. She was a Senior Research Associate at Novo Nordisk, working on drug-device and protein formulation, stability and tech transfer. At MIT she worked on ingestible delivery devices and on the work behind a 10,000x gain in microbial formulation stability."
             />
             <Person
@@ -270,6 +272,8 @@ export default function AboutPage({ onContactClick }) {
               category="Team"
               accent={BLUE}
               photo="/images/team/antonio.jpg"
+              degrees="BS in Biology, University of Massachusetts Boston."
+              bio="Antonio joined Seco from s\u014dlaria bi\u014d, where he spent close to six years in bioprocess roles, most recently as Bioprocess Engineer II and Chemical Safety Officer. Before that he was a scientist at Modular Genetics for nine years."
             />
             <Person
               name="Kimberley Biggs, PhD"
