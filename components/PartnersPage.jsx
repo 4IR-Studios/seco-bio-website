@@ -2,62 +2,43 @@ import React from 'react';
 import { ArrowRight, Check, Mail } from 'lucide-react';
 import {
   PageTopBand, Eyebrow,
-  SLATE, MUTED, BLUE, GREEN, GREEN_DEEP, INK
+  SLATE, MUTED, GREEN, GREEN_DEEP, INK
 } from './ui';
 
 export default function PartnersPage({ onContactClick }) {
-  const connectCapital = () => onContactClick('Partnership', 'Interested in connecting as a capital partner.');
   const connectBusiness = () => onContactClick('Partnership', 'Interested in exploring licensing opportunities.');
 
   return (
     <div>
       <PageTopBand image="/images/photo/wellness.jpg" />
 
-      {/* Two-panel positioning — Capital vs Business, leading with capital per updated flow */}
-      <section className="pt-16 pb-16 px-6">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
-          <div
-            className="rounded-2xl p-10"
-            style={{ backgroundColor: '#E1F4EE', borderTop: `4px solid ${GREEN}` }}
+      {/* Opening — with the capital track gone the page speaks to one
+          audience, so the positioning leads instead of sitting behind a
+          chooser. */}
+      <section className="pt-16 pb-12 px-6">
+        <div className="max-w-6xl mx-auto">
+          <Eyebrow color={GREEN_DEEP} className="mb-3">For brands &amp; manufacturers</Eyebrow>
+          <h1
+            className="font-bold mb-6"
+            style={{ color: SLATE, fontSize: 'clamp(1.7rem, 3vw, 2.5rem)', lineHeight: 1.12, letterSpacing: '-0.025em', maxWidth: '26ch' }}
           >
-            <Eyebrow color={GREEN_DEEP} className="mb-3">Capital Partners</Eyebrow>
-            <h3 className="font-bold mb-4" style={{ color: SLATE, fontSize: '19px' }}>
-              Partners scaling the platform with us
-            </h3>
-            <p style={{ color: MUTED, fontSize: '15px', lineHeight: 1.7, marginBottom: 24 }}>
-              We work with capital partners aligned to the long-term platform opportunity.
-            </p>
-            <button
-              onClick={connectCapital}
-              className="inline-flex items-center gap-2 text-sm font-semibold"
-              style={{ color: GREEN_DEEP, background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
-            >
-              Connect With Us to Learn More <ArrowRight size={14} />
-            </button>
-          </div>
-
-          <div
-            className="rounded-2xl p-10"
-            style={{ backgroundColor: '#EEF2FE', borderTop: `4px solid ${BLUE}` }}
-          >
-            <Eyebrow className="mb-3">Business Partners</Eyebrow>
-            <h3 className="font-bold mb-4" style={{ color: SLATE, fontSize: '19px' }}>
-              Brands, manufacturers, and ingredient partners
-            </h3>
-            <p style={{ color: MUTED, fontSize: '15px', lineHeight: 1.7, marginBottom: 24 }}>
-              We formulate protection and license it to you — your product delivers what the
-              label promises. Built to scale with you, not around you.
-            </p>
+            Seco customizes dry-form probiotics <span style={{ color: GREEN, fontStyle: 'italic' }}>for higher viability and less overage.</span>
+          </h1>
+          <p className="mb-7" style={{ color: MUTED, fontSize: '17px', lineHeight: 1.75, maxWidth: '58ch' }}>
+            We formulate protection and license it to you — your product delivers what the label
+            promises. Built to scale with you, not around you.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <div
-              className="text-sm font-semibold px-4 py-3 rounded-md mb-3"
-              style={{ backgroundColor: 'white', color: SLATE, borderLeft: `3px solid ${BLUE}` }}
+              className="text-sm font-semibold px-4 py-3 rounded-md"
+              style={{ backgroundColor: '#F2FAF6', color: SLATE, borderLeft: `3px solid ${GREEN}` }}
             >
               Licensed by Strain · Field · Formula
             </div>
             <button
               onClick={connectBusiness}
               className="inline-flex items-center gap-2 text-sm font-semibold"
-              style={{ color: BLUE, background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+              style={{ color: GREEN_DEEP, background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
             >
               Connect With Us to Explore Opportunities <ArrowRight size={14} />
             </button>
@@ -65,28 +46,11 @@ export default function PartnersPage({ onContactClick }) {
         </div>
       </section>
 
-      {/* FOR BUSINESS PARTNERS — track divider */}
-      <div className="max-w-6xl mx-auto px-6 pt-4 pb-4">
-        <div
-          className="inline-flex items-center px-5 py-2 rounded-full"
-          style={{ backgroundColor: BLUE, color: 'white' }}
-        >
-          <span className="text-xs font-bold uppercase" style={{ letterSpacing: '0.16em' }}>For Business Partners</span>
-        </div>
-      </div>
-
       {/* The bordered band carries the positioning statement plus the two entry
           points a program can start from; the card pair below it splits what the
           partner supplies from what Seco hands back. */}
-      <section className="pt-4 pb-16 px-6">
+      <section className="pb-16 px-6">
         <div className="max-w-6xl mx-auto">
-          <Eyebrow color={GREEN_DEEP} className="mb-3">For brands &amp; manufacturers</Eyebrow>
-          <h2
-            className="font-bold mb-10"
-            style={{ color: SLATE, fontSize: 'clamp(1.7rem, 3vw, 2.5rem)', lineHeight: 1.12, letterSpacing: '-0.025em' }}
-          >
-            Seco customizes dry-form probiotics <span style={{ color: GREEN, fontStyle: 'italic' }}>for higher viability and less overage.</span>
-          </h2>
 
           <div style={{ borderTop: '1px solid #E4E8F2', borderBottom: '1px solid #E4E8F2', padding: '2.5rem 0', textAlign: 'center', marginBottom: 40 }}>
             <p
@@ -96,7 +60,7 @@ export default function PartnersPage({ onContactClick }) {
               Seco develops customized formulations and transfers them to production lines.
             </p>
 
-            <Eyebrow className="mb-6">Where a program starts</Eyebrow>
+            <Eyebrow color={GREEN_DEEP} className="mb-6">Where a program starts</Eyebrow>
             <div className="grid md:grid-cols-2 gap-6 text-left">
               {[
                 {
@@ -118,7 +82,7 @@ export default function PartnersPage({ onContactClick }) {
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="rounded-2xl p-10" style={{ border: '1px solid #E4E8F2' }}>
-              <Eyebrow className="mb-6">What a program needs</Eyebrow>
+              <Eyebrow color={GREEN_DEEP} className="mb-6">What a program needs</Eyebrow>
               <ul className="space-y-4">
                 {[
                   'Strain identity and supplier',
