@@ -259,7 +259,7 @@ export default function AboutPage({ onContactClick }) {
               accent={BLUE}
               photo="/images/team/antonio.jpg"
               degrees="BS in Biology, University of Massachusetts Boston."
-              bio="Antonio joined Seco from Solaria Bio, where he spent close to six years in bioprocess roles, most recently as Bioprocess Engineer II and Chemical Safety Officer. Before that he was a scientist at Modular Genetics for nine years."
+              bio="Antonio joined Seco from Sōlaria Biō, where he spent close to six years in bioprocess roles, most recently as Bioprocess Engineer II and Chemical Safety Officer. Before that he was a scientist at Modular Genetics for nine years."
             />
             <Person
               name="Kimberley Biggs, PhD"
