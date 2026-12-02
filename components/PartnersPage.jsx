@@ -10,7 +10,7 @@ export default function PartnersPage({ onContactClick }) {
 
   return (
     <div>
-      <PageTopBand image="/images/photo/wellness.jpg" />
+      <PageTopBand image="/images/photo/wellness.jpg" position="center 6%" />
 
       {/* Opening — with the capital track gone the page speaks to one
           audience, so the positioning leads instead of sitting behind a
@@ -22,11 +22,12 @@ export default function PartnersPage({ onContactClick }) {
             className="font-bold mb-6"
             style={{ color: SLATE, fontSize: 'clamp(1.7rem, 3vw, 2.5rem)', lineHeight: 1.12, letterSpacing: '-0.025em', maxWidth: '26ch' }}
           >
-            Seco customizes dry-form probiotics <span style={{ color: GREEN, fontStyle: 'italic' }}>for higher viability and less overage.</span>
+            Seco customizes dry-form living products <span style={{ color: GREEN, fontStyle: 'italic' }}>for higher viability and less overage.</span>
           </h1>
-          <p className="mb-7" style={{ color: MUTED, fontSize: '17px', lineHeight: 1.75, maxWidth: '58ch' }}>
-            We formulate protection and license it to you — your product delivers what the label
-            promises. Built to scale with you, not around you.
+          <p className="mb-7" style={{ color: MUTED, fontSize: '17px', lineHeight: 1.75, maxWidth: '62ch' }}>
+            Supplements, infant nutrition, animal feed, pharmaceuticals, agriculture — one
+            formulation platform behind all five. We develop a customized microbial formulation
+            around your strain, license it to you, and transfer it to commercial manufacturing.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <div
@@ -65,11 +66,11 @@ export default function PartnersPage({ onContactClick }) {
               {[
                 {
                   label: 'Products already in production',
-                  body: 'Seco customizes formulations around the strains already in the products, on the production lines already running them.'
+                  body: 'Seco develops a customized microbial formulation around the strain already in the product, and transfers it to the production line already running it.'
                 },
                 {
                   label: 'Strains not yet in market',
-                  body: 'Seco customizes novel formulations so new probiotics stay protected from the production line through global distribution.'
+                  body: 'Seco develops a customized microbial formulation for a strain with no line yet, and transfers it into commercial manufacturing.'
                 }
               ].map(({ label, body }) => (
                 <div key={label} className="rounded-xl p-6" style={{ backgroundColor: '#F7F8FA', border: '1px solid #E4E8F2' }}>

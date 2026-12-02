@@ -9,7 +9,7 @@ const SLATE = '#3D4654';
 const MUTED = '#6B7280';
 const INK = '#2E4259';
 
-function Person({ name, title, bio, photo, accent, linkedin, category }) {
+function Person({ name, title, bio, degrees, photo, accent, linkedin, category }) {
   const [open, setOpen] = useState(false);
   const expandable = Boolean(bio);
   const bioId = `bio-${name.replace(/[^a-zA-Z]/g, '')}`;
@@ -75,27 +75,6 @@ function Person({ name, title, bio, photo, accent, linkedin, category }) {
           {frame}
         </div>
       )}
-      <div
-        className="relative rounded-2xl overflow-hidden mb-6"
-        style={{ aspectRatio: '1 / 1', backgroundColor: '#E9EDF6' }}
-      >
-        <img src={photo} alt={name} className="w-full h-full object-cover" loading="lazy" />
-        {category && (
-          <span
-            className="absolute top-3 left-3 text-xs font-bold uppercase"
-            style={{
-              color: 'white',
-              backgroundColor: accent,
-              padding: '4px 10px',
-              borderRadius: '999px',
-              letterSpacing: '0.08em'
-            }}
-          >
-            {category}
-          </span>
-        )}
-      </div>
-
       <div className="flex items-center gap-2.5 mb-1">
         <h3 className="font-bold" style={{ color: SLATE, fontSize: '19px' }}>
           {name}
@@ -140,14 +119,14 @@ function Person({ name, title, bio, photo, accent, linkedin, category }) {
               style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 150ms' }}
             />
           </button>
-          <p
-            id={bioId}
-            hidden={!open}
-            className="mt-3"
-            style={{ color: MUTED, fontSize: '15px', lineHeight: 1.7 }}
-          >
-            {bio}
-          </p>
+          <div id={bioId} hidden={!open} className="mt-3">
+            <p style={{ color: MUTED, fontSize: '15px', lineHeight: 1.7 }}>{bio}</p>
+            {degrees && (
+              <p className="mt-3" style={{ color: SLATE, fontSize: '14px', lineHeight: 1.6 }}>
+                {degrees}
+              </p>
+            )}
+          </div>
         </>
       )}
     </div>
@@ -159,8 +138,24 @@ export default function AboutPage({ onContactClick }) {
     <div>
       <PageTopBand image="/images/stills/lab-blue.jpg" />
 
+      <section className="pt-16 pb-2 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h1
+            className="font-bold"
+            style={{
+              color: SLATE,
+              fontSize: 'clamp(1.8rem, 3.2vw, 2.7rem)',
+              lineHeight: 1.1,
+              letterSpacing: '-0.025em'
+            }}
+          >
+            The people behind the platform
+          </h1>
+        </div>
+      </section>
+
       {/* Founders */}
-      <section className="py-16 md:py-28 px-6">
+      <section className="pt-10 pb-16 md:pt-14 md:pb-28 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-16">
             <h2
@@ -202,7 +197,7 @@ export default function AboutPage({ onContactClick }) {
               category="Founder"
               accent={BLUE}
               photo="/images/team/giovanni.jpg"
-              bio="Giovanni is a Professor of Mechanical Engineering at MIT and a gastroenterologist at Brigham and Women's Hospital, Harvard Medical School. His earlier work on molecular tests for colon cancer was licensed to Exact Sciences and became Cologuard, the FDA-approved screening test. He holds a B.A. and an M.B., B.Chir. from Trinity College, University of Cambridge, and a Ph.D. from Johns Hopkins University, and completed his residency and fellowship training at Harvard Medical School."
+              bio="Giovanni is a Professor of Mechanical Engineering at MIT, a gastroenterologist at Brigham and Women's Hospital, Harvard Medical School, and an Associate Member of the Broad Institute. His earlier work on molecular tests for colon cancer was licensed to Exact Sciences and became Cologuard, the FDA-approved screening test. He holds a B.A. and an M.B., B.Chir. from Trinity College, University of Cambridge, and a Ph.D. from Johns Hopkins University, and completed his residency and fellowship training at Harvard Medical School."
             />
           </div>
         </div>
@@ -229,26 +224,31 @@ export default function AboutPage({ onContactClick }) {
           <div className="grid md:grid-cols-3 gap-12">
             <Person
               name="Mark Charbonneau, PhD"
+              photo="/images/team/mark.jpg"
               linkedin="https://www.linkedin.com/in/mark-charbonneau/"
               title="Chief Scientific Officer"
               category="Team"
               accent={BLUE}
-              bio="Mark leads the scientific platform through scale-up and tech transfer. He was VP of R&D at Sōlaria Biō, working on clinical-stage synbiotics, and holds nine issued U.S. patents; before that he was at Synlogic. He holds a PhD from Washington University in St. Louis, where he worked in the Gordon Lab, and has published in Science, Cell and Nature."
+              bio="Mark leads Seco's scientific platform through discovery, scale-up, and tech transfer. He was VP of R&D at Sōlaria Biō, where he led the development of Bōndia, a synbiotic medical food for the dietary management of menopausal bone loss. Prior to that, Mark led the Quantitative Biology team at Synlogic, developing genetically engineered probiotics for the treatment of metabolic diseases. He holds a PhD in Computational and Systems Biology from Washington University in St. Louis, where he worked in the lab of Jeffrey I. Gordon, and a BS in Microbiology from Michigan State University. Mark's work has been published in Science, Cell and Nature."
             />
             <Person
               name="Anne Deconinck, PhD"
+              photo="/images/team/anne.jpg"
               linkedin="https://www.linkedin.com/in/anne-e-deconinck-5404947/"
               title="Chief Operating Officer"
               category="Team"
               accent={BLUE}
-              bio="Anne runs Seco's lab and corporate operations. She was VP of Corporate Development at Dragonfly Therapeutics from 2019 to 2025, following earlier roles at Skyhawk Therapeutics. Before that she was Executive Director of MIT's Koch Institute, where she ran industry partnerships and the Dana-Farber Bridge Project."
+              degrees="PhD in Biological Sciences, University of Oxford. BSc in Biochemistry, King's College London. Postdoctoral research at Harvard Medical School."
+              bio="Anne leads business and operational execution at Seco Bio, overseeing the company's corporate operations. Before joining Seco, Anne held leadership roles at Dragonfly Therapeutics and Skyhawk Therapeutics, most recently as VP of Corporate Development. Prior to that, she served as the Executive Director of MIT's Koch Institute for Integrative Cancer Research, leading industry partnerships and alliances, external academic collaborations, outreach and communications."
             />
             <Person
               name="Emily Kolaya, MS"
+              photo="/images/team/emily.jpg"
               linkedin="https://www.linkedin.com/in/emily-kolaya/"
               title="Scientist"
               category="Team"
               accent={BLUE}
+              degrees="MS in Biomedical Engineering, Rutgers University. BS in Biomedical Engineering, Worcester Polytechnic Institute."
               bio="Emily came to Seco from the original MIT research. She was a Senior Research Associate at Novo Nordisk, working on drug-device and protein formulation, stability and tech transfer. At MIT she worked on ingestible delivery devices and on the work behind a 10,000x gain in microbial formulation stability."
             />
             <Person
@@ -258,13 +258,17 @@ export default function AboutPage({ onContactClick }) {
               category="Team"
               accent={BLUE}
               photo="/images/team/antonio.jpg"
+              degrees="BS in Biology, University of Massachusetts Boston."
+              bio="Antonio joined Seco from s\u014dlaria bi\u014d, where he spent close to six years in bioprocess roles, most recently as Bioprocess Engineer II and Chemical Safety Officer. Before that he was a scientist at Modular Genetics for nine years."
             />
             <Person
               name="Kimberley Biggs, PhD"
+              photo="/images/team/kimberley.jpg"
               linkedin="https://www.linkedin.com/in/kimberley-biggs/"
               title="Technical Advisor"
               category="Team"
               accent={BLUE}
+              degrees="PhD, Institute for Molecular Bioscience, University of Queensland."
               bio="Kimberley adds technical depth from the original MIT research, where she has been a Postdoctoral Associate since 2023. She holds a PhD from the Institute for Molecular Bioscience at the University of Queensland."
             />
           </div>

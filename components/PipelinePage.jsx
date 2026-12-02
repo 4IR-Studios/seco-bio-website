@@ -1,6 +1,6 @@
 import React from 'react';
-import { Check } from 'lucide-react';
-import { Eyebrow, PageTopBand, BLUE, GREEN, SLATE, MUTED } from './ui';
+import { Check, Mail } from 'lucide-react';
+import { Eyebrow, PageTopBand, BLUE, GREEN, SLATE, MUTED, INK } from './ui';
 
 const BORDER = '#E4E8F2';
 const BG = '#F7F8FA';
@@ -30,6 +30,33 @@ const OPPORTUNITY = [
 ];
 
 // Three segments, filled up to the stage the strain has reached.
+const SEG_W = 84;
+
+// The stage names sit above the bars so the track reads as the process,
+// not as three anonymous blocks.
+function StageLegend() {
+  return (
+    <div className="flex gap-1.5">
+      {STAGES.map((label) => (
+        <span
+          key={label}
+          style={{
+            width: SEG_W,
+            fontSize: 9.5,
+            fontWeight: 700,
+            lineHeight: 1.3,
+            letterSpacing: '0.07em',
+            textTransform: 'uppercase',
+            color: MUTED
+          }}
+        >
+          {label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function StageTrack({ stage, tone }) {
   return (
     <div className="flex gap-1.5" aria-label={`Reached ${STAGES[stage - 1]}`}>
@@ -39,7 +66,7 @@ function StageTrack({ stage, tone }) {
           title={label}
           style={{
             height: 7,
-            width: 42,
+            width: SEG_W,
             borderRadius: 999,
             backgroundColor: i < stage ? tone : TRACK_EMPTY,
             opacity: i < stage - 1 ? 0.4 : 1
@@ -76,7 +103,7 @@ function GroupBand({ label, count, tone }) {
   );
 }
 
-export default function PipelinePage() {
+export default function PipelinePage({ onContactClick }) {
   const groups = [
     { label: 'Ready for tech transfer', rows: READY, tone: GREEN },
     { label: 'In development', rows: OPPORTUNITY, tone: BLUE }
@@ -96,11 +123,13 @@ export default function PipelinePage() {
               className="font-bold"
               style={{ color: SLATE, fontSize: 'clamp(1.8rem, 3.2vw, 2.7rem)', lineHeight: 1.1, letterSpacing: '-0.025em' }}
             >
-              Probiotics today. Broader living products tomorrow.
+              Five industry verticals. <span style={{ color: BLUE, fontStyle: 'italic' }}>One core technology.</span>
             </h1>
-            <p className="mt-5" style={{ color: MUTED, fontSize: '16px', lineHeight: 1.7 }}>
-              Our core focus is human, early life and animal probiotics, together with
-              pharmaceuticals and agriculture.
+            <p className="mt-5" style={{ color: MUTED, fontSize: '17px', lineHeight: 1.75, maxWidth: '62ch' }}>
+              The same formulation science that keeps cells alive in a supplement keeps them alive
+              in infant nutrition, animal feed, a pharmaceutical and a seed coating. Each new
+              market is a formulation, not a new science program — which is what makes this a
+              platform rather than a product.
             </p>
           </div>
 
@@ -179,10 +208,10 @@ export default function PipelinePage() {
                   {['Strain', 'Market', 'Stage', 'Commercial category'].map((h) => (
                     <th
                       key={h}
-                      className="text-left"
+                      className="text-left align-bottom"
                       style={{ padding: '14px 16px', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: MUTED, borderBottom: `1px solid ${BORDER}` }}
                     >
-                      {h}
+                      {h === 'Stage' ? <StageLegend /> : h}
                     </th>
                   ))}
                 </tr>
@@ -213,11 +242,16 @@ export default function PipelinePage() {
             {groups.map(({ label, rows, tone }) => (
               <div key={label} className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <GroupBand label={label} count={rows.length} tone={tone} />
+                {/* Legend once per group, as in the desktop column header —
+                    repeating it on all twelve cards buried the strains. */}
+                <div className="px-4 pt-4 pb-1 overflow-x-auto">
+                  <StageLegend />
+                </div>
                 {rows.map((row) => (
-                  <div key={row.strain} className="p-4" style={{ borderBottom: `1px solid ${BORDER}` }}>
+                  <div key={row.strain} className="px-4 py-4" style={{ borderBottom: `1px solid ${BORDER}` }}>
                     <div style={{ fontSize: 15, fontWeight: 700, color: SLATE }}>{row.strain}</div>
                     <div className="mb-3" style={{ fontSize: 13, color: MUTED }}>{row.market}</div>
-                    <StageTrack stage={row.stage} tone={tone} />
+                    <div className="overflow-x-auto"><StageTrack stage={row.stage} tone={tone} /></div>
                     <div className="mt-3"><CategoryCell row={row} /></div>
                   </div>
                 ))}
@@ -226,7 +260,6 @@ export default function PipelinePage() {
           </div>
 
           <p className="mt-5" style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>
-            Stages read left to right: scope feasibility, lab PoC, commercial tech transfer.
             Partner names are withheld where an agreement is in place.
           </p>
 
@@ -246,6 +279,36 @@ export default function PipelinePage() {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* Closing — same band as the Partners page, so the two routes into a
+          conversation look and behave alike. */}
+      <section className="py-28 px-6 text-center" style={{ backgroundColor: INK }}>
+        <span
+          aria-hidden="true"
+          style={{
+            display: 'block',
+            width: 46,
+            height: 3,
+            borderRadius: 2,
+            backgroundColor: GREEN,
+            margin: '0 auto 34px'
+          }}
+        />
+        <h2
+          className="text-white font-bold mb-10"
+          style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.8rem)', letterSpacing: '-0.03em' }}
+        >
+          Let's start the conversation.
+        </h2>
+        <button
+          onClick={() => onContactClick('Partnership', 'Interested in a strain in the pipeline.')}
+          className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-sm font-semibold"
+          style={{ color: INK }}
+        >
+          <Mail size={17} />
+          Get in touch
+        </button>
       </section>
     </div>
   );

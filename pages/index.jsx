@@ -9,6 +9,37 @@ import AboutPage from '../components/AboutPage';
 import ContactForm from '../components/ContactForm';
 import Translate from '../components/Translate';
 
+
+// One title and description per page. Sharing a Pipeline link and a Partners
+// link should not preview identically.
+const PAGE_META = {
+  home: {
+    title: 'Seco Bio — Protecting what matters',
+    description:
+      'Seco Bio uses AI and robotics to keep living organisms alive, making probiotics deliver what the label promises.'
+  },
+  'platform-science': {
+    title: 'Platform & Science — Seco Bio',
+    description:
+      'Eight years of NASA- and DARPA-funded research at MIT, published in Nature Materials: a protective coating that keeps living cells alive outside the lab.'
+  },
+  pipeline: {
+    title: 'Pipeline — Seco Bio',
+    description:
+      'Twelve strains across five industry verticals, all running on one formulation platform — from CPG supplements and infant nutrition to pharmaceuticals and agriculture.'
+  },
+  partners: {
+    title: 'For Partners — Seco Bio',
+    description:
+      'Seco customizes dry-form living products for higher viability and less overage — across supplements, infant nutrition, animal feed, pharmaceuticals and agriculture.'
+  },
+  team: {
+    title: 'Team — Seco Bio',
+    description:
+      'The founders, team and executive advisory board behind Seco Bio, from the original MIT research through commercial scale-up.'
+  }
+};
+
 export default function Site() {
   const [currentPage, setCurrentPage] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -29,14 +60,39 @@ export default function Site() {
     { name: 'Platform & Science', id: 'platform-science' },
     { name: 'Pipeline', id: 'pipeline' },
     { name: 'For Partners', id: 'partners' },
-    { name: 'About', id: 'about' }
+    { name: 'Team', id: 'team' }
   ];
 
+  // globals.css sets scroll-behavior: smooth, which would animate this and
+  // leave you part way down a page being swapped underneath you. Turning the
+  // behavior off around the call beats passing behavior: 'instant', which
+  // throws on iOS Safari before 15.4 rather than falling back.
+  const jumpToTop = () => {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previous;
+  };
+
   const handleNavClick = (pageId) => {
+    // Tapping the tab you are already on still takes you back to the top; the
+    // effect below cannot, because currentPage has not changed.
+    if (pageId === currentPage) jumpToTop();
     setCurrentPage(pageId);
     setMobileMenuOpen(false);
-    window.scrollTo(0, 0);
   };
+
+  // Reset after the new page renders, not during the click. Skipped on first
+  // render so a deep link keeps its anchor.
+  const firstRender = React.useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    jumpToTop();
+  }, [currentPage]);
 
   const openContact = (type, message) => {
     // Guard against onClick={openContact} passing the DOM click event as `type`.
@@ -46,41 +102,43 @@ export default function Site() {
 
   const renderPage = () => {
     switch (currentPage) {
-      case 'platform-science': return <PlatformSciencePage onNavigate={handleNavClick} />;
-      case 'pipeline':   return <PipelinePage />;
+      case 'platform-science': return <PlatformSciencePage onContactClick={openContact} />;
+      case 'pipeline':   return <PipelinePage onContactClick={openContact} />;
       case 'partners':   return <PartnersPage onContactClick={openContact} />;
-      case 'about':      return <AboutPage onContactClick={openContact} />;
+      case 'team':       return <AboutPage onContactClick={openContact} />;
       default:           return <HomePage onContactClick={openContact} onNavigate={handleNavClick} />;
     }
   };
 
+  const meta = PAGE_META[currentPage] || PAGE_META.home;
+
   return (
     <div className="min-h-screen bg-white">
       <Head>
-        <title>Seco Bio — Protecting what matters</title>
+        <title>{meta.title}</title>
         <meta
           name="description"
-          content="Seco Bio uses AI and robotics to keep living organisms alive, making probiotics deliver what the label promises."
+          content={meta.description}
         />
         <link rel="canonical" href="https://seco.bio" />
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Seco Bio" />
         <meta property="og:url" content="https://seco.bio" />
-        <meta property="og:title" content="Seco Bio — Protecting what matters" />
+        <meta property="og:title" content={meta.title} />
         <meta
           property="og:description"
-          content="Seco Bio uses AI and robotics to keep living organisms alive, making probiotics deliver what the label promises."
+          content={meta.description}
         />
         <meta property="og:image" content="https://seco.bio/images/hero-poster.jpg" />
         <meta property="og:image:width" content="1920" />
         <meta property="og:image:height" content="1080" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Seco Bio — Protecting what matters" />
+        <meta name="twitter:title" content={meta.title} />
         <meta
           name="twitter:description"
-          content="Seco Bio uses AI and robotics to keep living organisms alive, making probiotics deliver what the label promises."
+          content={meta.description}
         />
         <meta name="twitter:image" content="https://seco.bio/images/hero-poster.jpg" />
       </Head>
@@ -123,7 +181,7 @@ export default function Site() {
           </button>
         </div>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8">
             {navItems.map((item) => {
               const isActive = currentPage === item.id;
               const activeUnderline = overHero ? 'rgba(255,255,255,0.95)' : '#3B60E4';
@@ -165,16 +223,18 @@ export default function Site() {
             <Translate />
             <button
               onClick={openContact}
-              className="hidden md:inline-flex px-6 py-2.5 text-sm font-semibold text-white rounded-full"
+              className="hidden lg:inline-flex px-6 py-2.5 text-sm font-semibold text-white rounded-full"
               style={{ background: 'linear-gradient(90deg, #3B60E4 0%, #2F4FC9 100%)' }}
             >
               Get in touch
             </button>
             <button
-              className="md:hidden"
+              className="lg:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               style={{ color: overHero ? '#FFFFFF' : '#3D4654' }}
-              aria-label="Menu"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -182,7 +242,7 @@ export default function Site() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-t" style={{ borderColor: '#DCE3F7' }}>
+          <div id="mobile-menu" className="lg:hidden bg-white border-t" style={{ borderColor: '#DCE3F7' }}>
             <div className="px-6 py-4 flex flex-col gap-4">
               {navItems.map((item) => (
                 <button
