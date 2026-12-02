@@ -197,7 +197,7 @@ export default function AboutPage({ onContactClick }) {
               category="Founder"
               accent={BLUE}
               photo="/images/team/giovanni.jpg"
-              bio="Giovanni is a Professor of Mechanical Engineering at MIT and a gastroenterologist at Brigham and Women's Hospital, Harvard Medical School. His earlier work on molecular tests for colon cancer was licensed to Exact Sciences and became Cologuard, the FDA-approved screening test. He holds a B.A. and an M.B., B.Chir. from Trinity College, University of Cambridge, and a Ph.D. from Johns Hopkins University, and completed his residency and fellowship training at Harvard Medical School."
+              bio="Giovanni is a Professor of Mechanical Engineering at MIT, a gastroenterologist at Brigham and Women's Hospital, Harvard Medical School, and an Associate Member of the Broad Institute. His earlier work on molecular tests for colon cancer was licensed to Exact Sciences and became Cologuard, the FDA-approved screening test. He holds a B.A. and an M.B., B.Chir. from Trinity College, University of Cambridge, and a Ph.D. from Johns Hopkins University, and completed his residency and fellowship training at Harvard Medical School."
             />
           </div>
         </div>
