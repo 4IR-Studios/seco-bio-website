@@ -173,7 +173,7 @@ export default function AboutPage({ onContactClick }) {
 
           <div className="grid md:grid-cols-3 gap-12">
             <Person
-              name="Joe Collura"
+              name="Joe Collura, MS, MBA"
               linkedin="https://www.linkedin.com/in/jvcollura/"
               title="Cofounder &amp; CEO"
               category="Founder"
