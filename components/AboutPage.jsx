@@ -229,8 +229,7 @@ export default function AboutPage({ onContactClick }) {
               title="Chief Scientific Officer"
               category="Team"
               accent={BLUE}
-              degrees="PhD, Washington University in St. Louis."
-              bio="Mark leads the scientific platform through scale-up and tech transfer. He was VP of R&D at Sōlaria Biō, working on clinical-stage synbiotics, and holds nine issued U.S. patents; before that he was at Synlogic. He holds a PhD from Washington University in St. Louis, where he worked in the Gordon Lab, and has published in Science, Cell and Nature."
+              bio="Mark leads Seco's scientific platform through discovery, scale-up, and tech transfer. He was VP of R&D at Sōlaria Biō, where he led the development of Bōndia, a synbiotic medical food for the dietary management of menopausal bone loss. Prior to that, Mark led the Quantitative Biology team at Synlogic, developing genetically engineered probiotics for the treatment of metabolic diseases. He holds a PhD in Computational and Systems Biology from Washington University in St. Louis, where he worked in the lab of Jeffrey I. Gordon, and a BS in Microbiology from Michigan State University. Mark's work has been published in Science, Cell and Nature."
             />
             <Person
               name="Anne Deconinck, PhD"
@@ -240,7 +239,7 @@ export default function AboutPage({ onContactClick }) {
               category="Team"
               accent={BLUE}
               degrees="PhD in Biological Sciences, University of Oxford. BSc in Biochemistry, King's College London. Postdoctoral research at Harvard Medical School."
-              bio="Anne runs Seco's lab and corporate operations. She was VP of Corporate Development at Dragonfly Therapeutics from 2019 to 2025, following earlier roles at Skyhawk Therapeutics. Before that she was Executive Director of MIT's Koch Institute, where she ran industry partnerships and the Dana-Farber Bridge Project."
+              bio="Anne leads business and operational execution at Seco Bio, overseeing the company's corporate operations. Before joining Seco, Anne held leadership roles at Dragonfly Therapeutics and Skyhawk Therapeutics, most recently as VP of Corporate Development. Prior to that, she served as the Executive Director of MIT's Koch Institute for Integrative Cancer Research, leading industry partnerships and alliances, external academic collaborations, outreach and communications."
             />
             <Person
               name="Emily Kolaya, MS"
